@@ -458,11 +458,12 @@ a.gradient-btn.npfWidgetButton {
     min-height: 0;
   }
 
-  /* Compact enquiry form: it does NOT stretch to the info bar, leaving an
-     intentional gap between the form and the bar. Top-aligned by default
-     (100% re-centres it below). */
+  /* Compact enquiry form, vertically centred within its column so it sits at
+     the middle of the hero (balanced against the left content + image) rather
+     than pinned to the top-right corner. It does not stretch to the info bar,
+     leaving an intentional gap above and below. */
   .hero-form {
-    align-self: start;
+    align-self: center;
     max-height: none;
     margin-top: 0;
     margin-bottom: 0;
