@@ -474,7 +474,7 @@ a.gradient-btn.npfWidgetButton {
      and the submit button stay reachable instead of being clipped. When the
      form is taller than this area, a scrollbar appears. */
   .hero-form .npf_wgts {
-    height: clamp(320px, 40vh, 420px);
+    height: clamp(320px, 36vh, 400px);
     max-height: none;
     overflow-y: auto;
     overflow-x: hidden;
