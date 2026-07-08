@@ -604,6 +604,14 @@ a.gradient-btn.npfWidgetButton {
   text-decoration: none;
 }
 
+/* Keep the "Learn More About The Programme" button text white — the
+   npfWidgetButton class can otherwise be recoloured by the widget script. */
+a.hero-btn,
+a.hero-btn.npfWidgetButton {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
 /* RIGHT TEXT */
 .hero-text {
   flex: 1.2;
