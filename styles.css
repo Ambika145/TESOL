@@ -458,26 +458,23 @@ a.gradient-btn.npfWidgetButton {
     min-height: 0;
   }
 
-  /* Stretch the enquiry form card to fill its column so its bottom always
-     meets the info bar — no gap at ANY scaling. Fields sit at the top by
-     default (100% re-centres them below). Robust to the widget's own height. */
+  /* Compact enquiry form: it does NOT stretch to the info bar, leaving an
+     intentional gap between the form and the bar. Top-aligned by default
+     (100% re-centres it below). */
   .hero-form {
-    align-self: stretch;
+    align-self: start;
     max-height: none;
     margin-top: 0;
     margin-bottom: 0;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
   }
 
-  /* Give the form a visible height that grows with the viewport, and let it
-     scroll internally so every field and the submit button stay reachable
-     instead of being clipped. Taller screen -> taller form area -> less
-     scrolling; when the form is taller than the visible area, a scrollbar
-     appears. */
+  /* Reduced, responsive form height with an internal scroller so every field
+     and the submit button stay reachable instead of being clipped. When the
+     form is taller than this area, a scrollbar appears. */
   .hero-form .npf_wgts {
-    height: clamp(380px, 60vh, 640px);
+    height: clamp(320px, 40vh, 420px);
     max-height: none;
     overflow-y: auto;
     overflow-x: hidden;
@@ -517,11 +514,11 @@ a.gradient-btn.npfWidgetButton {
    125%/150% layouts top-aligned. min-width:900px keeps it within the
    3-column layout. */
 @media (min-width: 900px) and (max-resolution: 1.1dppx) {
-  /* The form card already stretches to the info bar (no gap). At 100% the
-     column is tall, so centre the form fields WITHIN the card instead of
-     leaving them at the top with a large empty area below. */
+  /* At 100% the hero column is tall; centre the compact form vertically so it
+     sits balanced (with a gap above and below it, including down to the info
+     bar) rather than hugging the top. */
   .hero-form {
-    justify-content: center;
+    align-self: center;
   }
 
   /* Center the left text block too, so at 100% the taller hero reads as one
