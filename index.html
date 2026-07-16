@@ -75,7 +75,7 @@ style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="hero-form">
-        <div class="npf_wgts" data-height="400px" data-w="2333389e25fd5a77c9fcb43e33be6c3d"></div>
+        <div class="npf_wgts" data-height="420px" data-w="2333389e25fd5a77c9fcb43e33be6c3d"></div>
       </div>
     </div>
 
@@ -445,81 +445,81 @@ style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- Faculty Section -->
-
 <section class="faculty-slider-section">
   <h2 class="title-center faculty-section-title">Meet Our Faculty</h2>
 
-  <div class="faculty-slider-wrapper swiper">
-
-    <button type="button" class="faculty-slider-nav faculty-slider-left swiper-button-prev" aria-label="Previous faculty">
+  <div class="faculty-slider-outer">
+    <button type="button" class="faculty-slider-nav faculty-slider-left" aria-label="Previous faculty">
       &#10094;
     </button>
 
-    <div class="faculty-slider-track swiper-wrapper">
-
-      <div class="faculty-slider-card swiper-slide">
-        <div class="faculty-slider-img-wrapper">
-          <img src="assets/suman.png" alt="Dr. Suman Rani">
+    <div class="faculty-slider-wrapper swiper">
+      <div class="swiper-wrapper">
+        <div class="faculty-slider-card swiper-slide">
+          <div class="faculty-slider-img-wrapper">
+            <img src="assets/suman.png" alt="Dr. Suman Rani">
+          </div>
+          <h3 class="faculty-slider-name">Dr. Suman Rani</h3>
+          <p class="faculty-slider-desc">
+            Associate Professor and Director English Language Centre
+          </p>
         </div>
-        <h3 class="faculty-slider-name">Dr. Suman Rani</h3>
-        <p class="faculty-slider-desc">
-          Associate Professor and Director English Language Centre
-        </p>
-      </div>
 
-      <div class="faculty-slider-card swiper-slide">
-        <div class="faculty-slider-img-wrapper">
-          <img src="assets/fatemeh.png" alt="Dr. Fatemeh Rajabi">
+        <div class="faculty-slider-card swiper-slide">
+          <div class="faculty-slider-img-wrapper">
+            <img src="assets/fatemeh.png" alt="Dr. Fatemeh Rajabi">
+          </div>
+          <h3 class="faculty-slider-name">Dr. Fatemeh Rajabi</h3>
+          <p class="faculty-slider-desc">
+            Associate Professor English Language Centre
+          </p>
         </div>
-        <h3 class="faculty-slider-name">Dr. Fatemeh Rajabi</h3>
-        <p class="faculty-slider-desc">
-          Associate Professor English Language Centre
-        </p>
-      </div>
 
-      <div class="faculty-slider-card swiper-slide">
-        <div class="faculty-slider-img-wrapper">
-          <img src="assets/jyoti.png" alt="Jyoti">
+        <div class="faculty-slider-card swiper-slide">
+          <div class="faculty-slider-img-wrapper">
+            <img src="assets/jyoti.png" alt="Jyoti">
+          </div>
+          <h3 class="faculty-slider-name">Jyoti</h3>
+          <p class="faculty-slider-desc">
+            Assistant Professor, Centre for Writing Studies
+          </p>
         </div>
-        <h3 class="faculty-slider-name">Jyoti</h3>
-        <p class="faculty-slider-desc">
-          Assistant Professor, Centre for Writing Studies
-        </p>
-      </div>
 
-      <div class="faculty-slider-card swiper-slide">
-        <div class="faculty-slider-img-wrapper">
-          <img src="assets/sasi.png" alt="Dr. Sasi Sekhar Mallampalli">
+        <div class="faculty-slider-card swiper-slide">
+          <div class="faculty-slider-img-wrapper">
+            <img src="assets/sasi.png" alt="Dr. Sasi Sekhar Mallampalli">
+          </div>
+          <h3 class="faculty-slider-name">Dr. Sasi Sekhar Mallampalli</h3>
+          <p class="faculty-slider-desc">
+            Assistant Professor English Language Centre
+          </p>
         </div>
-        <h3 class="faculty-slider-name">Dr. Sasi Sekhar Mallampalli</h3>
-        <p class="faculty-slider-desc">
-          Assistant Professor English Language Centre
-        </p>
-      </div>
 
-      <div class="faculty-slider-card swiper-slide">
-        <div class="faculty-slider-img-wrapper">
-          <img src="assets/pia.png" alt="Pia Bakshi">
+        <div class="faculty-slider-card swiper-slide">
+          <div class="faculty-slider-img-wrapper">
+            <img src="assets/pia.png" alt="Pia Bakshi">
+          </div>
+          <h3 class="faculty-slider-name">Pia Bakshi</h3>
+          <p class="faculty-slider-desc">
+            Adjunct Faculty, Centre for Writing Studies
+          </p>
         </div>
-        <h3 class="faculty-slider-name">Pia Bakshi</h3>
-        <p class="faculty-slider-desc">
-          Adjunct Faculty, Centre for Writing Studies
-        </p>
       </div>
-
     </div>
 
-    <button type="button" class="faculty-slider-nav faculty-slider-right swiper-button-next" aria-label="Next faculty">
+    <button type="button" class="faculty-slider-nav faculty-slider-right" aria-label="Next faculty">
       &#10095;
     </button>
   </div>
+
+  <div class="faculty-dots" id="facultyDots" aria-label="Faculty pagination"></div>
 </section>
 
 <!-- Recognitions and Accreditations Section -->
 <section class="recognition-section">
   <h2 class="rec-heading">Recognitions and Accreditations</h2>
 
-  <div class="rec-cards-grid">
+  <div class="rec-cards-grid" id="recCardsGrid">
     <div class="rec-card">
       <div class="rec-card__badge">
         <img src="assets/recognition-4.png" alt="Top 150 Under 50 Globally - QS Young University Rankings 2022">
@@ -550,6 +550,8 @@ style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
+
+  <div class="rec-dots" id="recDots" aria-label="Recognition cards pagination"></div>
 </section>
 
 <!-- FAQ Section -->
@@ -702,6 +704,68 @@ style="display:none;visibility:hidden"></iframe></noscript>
 
   const feeTabs = document.querySelectorAll(".fees-tab");
 const contentArea = document.getElementById("contentArea");
+
+/* Recognition cards — mobile dotted pagination */
+(function () {
+  const grid = document.getElementById("recCardsGrid");
+  const dotsWrap = document.getElementById("recDots");
+  if (!grid || !dotsWrap) return;
+
+  const cards = Array.from(grid.querySelectorAll(".rec-card"));
+  if (!cards.length) return;
+
+  dotsWrap.innerHTML = "";
+  cards.forEach((_, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rec-dot" + (index === 0 ? " active" : "");
+    btn.setAttribute("aria-label", "Go to recognition card " + (index + 1));
+    btn.addEventListener("click", () => {
+      cards[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+    dotsWrap.appendChild(btn);
+  });
+
+  const dots = Array.from(dotsWrap.querySelectorAll(".rec-dot"));
+
+  function setActive(index) {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+  }
+
+  function updateActiveFromScroll() {
+    const gridRect = grid.getBoundingClientRect();
+    const centerX = gridRect.left + gridRect.width / 2;
+    let closest = 0;
+    let minDist = Infinity;
+
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const dist = Math.abs(cardCenter - centerX);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = index;
+      }
+    });
+
+    setActive(closest);
+  }
+
+  let ticking = false;
+  grid.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      updateActiveFromScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener("resize", updateActiveFromScroll);
+  updateActiveFromScroll();
+})();
 
 feeTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -934,15 +998,25 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Faculty Slider JS
-if (document.querySelector(".faculty-slider-wrapper")) {
-  new Swiper(".faculty-slider-wrapper", {
+(function () {
+  const facultyEl = document.querySelector(".faculty-slider-wrapper");
+  if (!facultyEl || typeof Swiper === "undefined") return;
+
+  const facultySwiper = new Swiper(facultyEl, {
     slidesPerView: 1,
     spaceBetween: 16,
     grabCursor: true,
     watchOverflow: true,
+    loop: false,
     navigation: {
-      nextEl: ".faculty-slider-right",
-      prevEl: ".faculty-slider-left",
+      nextEl: ".faculty-slider-outer .faculty-slider-right",
+      prevEl: ".faculty-slider-outer .faculty-slider-left",
+    },
+    pagination: {
+      el: "#facultyDots",
+      clickable: true,
+      bulletClass: "faculty-dot",
+      bulletActiveClass: "faculty-dot-active",
     },
     breakpoints: {
       576: {
@@ -954,18 +1028,20 @@ if (document.querySelector(".faculty-slider-wrapper")) {
         spaceBetween: 20,
       },
       992: {
-        slidesPerView: 3,
-        spaceBetween: 24,
+        slidesPerView: 4,
+        spaceBetween: 20,
       },
       1100: {
         slidesPerView: 5,
-        spaceBetween: 10,
+        spaceBetween: 12,
         allowTouchMove: false,
         grabCursor: false,
       },
     },
   });
-}
+
+  window.facultySwiper = facultySwiper;
+})();
 
 // Recognition Slider JS — static 5-card grid (no swiper)
 
@@ -993,11 +1069,94 @@ document.querySelectorAll(".faq-item").forEach(item => {
 
 </script>
 
-  <!-- <script type="text/javascript">var s=document.createElement("script"); s.type="text/javascript"; s.async=true; s.src="https://widgets.in8.nopaperforms.com/emwgts.js"; document.body.appendChild(s);</script> -->
-   <script type="text/javascript">var s=document.createElement("script"); s.type="text/javascript"; s.async=true; s.src="https://widgets.in8.nopaperforms.com/emwgts.js"; document.body.appendChild(s);</script>
+  <!-- NPF embed forms: inject iframes directly.
+       Official emwgts.js fails on file:// (cookie errors) and NPF returns a
+       blank form unless cu/referrer look like the live domain. -->
+  <script type="text/javascript">
+    (function () {
+      var NPF_WIDGET_HOST = "https://widgets.in8.nopaperforms.com/register?";
+      var NPF_ALLOWED_CU = "https://jguonline.edu.in/";
 
-<!-- <script src="https://in8cdn.npfs.co/js/widget/npfwpopup.js"></script><script>let npfWf2c764c3812b71044805f88bf65c2b5a = new NpfWidgetsInit(        {'widgetId':'f2c764c3812b71044805f88bf65c2b5a',    'baseurl':'widgets.in8.nopaperforms.com',    'formTitle':'Enquiry Form',    'titleColor':'#FF0033',    'backgroundColor':'#ddd',    'iframeHeight':'500px',     'buttonbgColor':'#4c79dc',     'buttonTextColor':'#FFF',    });</script> -->
- <script src="https://in8cdn.npfs.co/js/widget/npfwpopup.js"></script><script>let npfW2333389e25fd5a77c9fcb43e33be6c3d = new NpfWidgetsInit({'widgetId':'2333389e25fd5a77c9fcb43e33be6c3d','baseurl':'widgets.in8.nopaperforms.com','formTitle':'Enquiry Form','titleColor':'#FFFFFF','backgroundColor':'transparent','iframeHeight':'520px','buttonbgColor':'#ffd60a','buttonTextColor':'#000000'});</script>
+      function mountNpfEmbeds() {
+        var widgets = document.querySelectorAll(".npf_wgts");
+        var referrer = document.referrer || NPF_ALLOWED_CU;
+        var currentUrl = NPF_ALLOWED_CU;
+        var utm = "";
+
+        try {
+          var params = new URLSearchParams(location.search || "");
+          var parts = [];
+          params.forEach(function (value, key) {
+            parts.push(key + "npfeq" + value);
+          });
+          utm = parts.join("||");
+        } catch (e) {}
+
+        /* Prefer real page URL when already on an http(s) host */
+        if (/^https?:/i.test(location.href)) {
+          currentUrl = location.href;
+          if (!referrer) referrer = location.origin + "/";
+        }
+
+        widgets.forEach(function (el) {
+          var widgetId = el.getAttribute("data-w");
+          var height = el.getAttribute("data-height") || "420px";
+          if (!widgetId) return;
+
+          if (height === "parent") {
+            height = (el.parentElement ? el.parentElement.clientHeight : 420) + "px";
+          }
+
+          var src =
+            NPF_WIDGET_HOST +
+            "&r=" + encodeURIComponent(referrer) +
+            "&q=" + encodeURIComponent(utm) +
+            "&w=" + encodeURIComponent(widgetId) +
+            "&m=" +
+            "&cu=" + encodeURIComponent(currentUrl);
+
+          /* Always remount so a previous blank iframe is replaced */
+          el.innerHTML = "";
+          var iframe = document.createElement("iframe");
+          iframe.frameBorder = "0";
+          iframe.width = "100%";
+          iframe.height = height;
+          iframe.style.cssText =
+            "width:100%;height:" + height + ";border:0;display:block;background:transparent;";
+          iframe.setAttribute(
+            "sandbox",
+            "allow-top-navigation allow-scripts allow-forms allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"
+          );
+          iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+          iframe.setAttribute("loading", "eager");
+          iframe.setAttribute("title", "Enquiry Form");
+          iframe.src = src;
+          el.appendChild(iframe);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", mountNpfEmbeds);
+      } else {
+        mountNpfEmbeds();
+      }
+    })();
+  </script>
+
+  <!-- NPF popup for ENROLL / brochure buttons only -->
+  <script src="https://in8cdn.npfs.co/js/widget/npfwpopup.js"></script>
+  <script>
+    let npfW2333389e25fd5a77c9fcb43e33be6c3d = new NpfWidgetsInit({
+      widgetId: "2333389e25fd5a77c9fcb43e33be6c3d",
+      baseurl: "widgets.in8.nopaperforms.com",
+      formTitle: "Enquiry Form",
+      titleColor: "#FF0033",
+      backgroundColor: "#ddd",
+      iframeHeight: "500px",
+      buttonbgColor: "#4c79dc",
+      buttonTextColor: "#FFF",
+    });
+  </script>
 
 
 <!-- Facebook Pixel Code -->
